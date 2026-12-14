@@ -31,7 +31,7 @@ const GA_ID = 'G-XKWCB0SHST';
     {description && <meta name="description" content={description} />}
     <meta property="og:title" content={ogTitle} />
     {ogDescription && <meta property="og:description" content={ogDescription} />}
-    <meta property="og:image" content={images.ogImage} />
+    <meta property="og:image" content={new URL(images.ogImage, Astro.site).href} />
     <meta property="og:type" content="website" />
     <meta name="twitter:title" content={ogTitle} />
     {ogDescription && <meta name="twitter:description" content={ogDescription} />}
