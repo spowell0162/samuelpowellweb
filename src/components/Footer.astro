@@ -1,0 +1,29 @@
+---
+import { linkedInUrl } from '../data/content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const links = [
+  { label: 'Work', href: `${home}#work` },
+  { label: 'Testimonials', href: `${home}#clients` },
+  { label: 'FAQ', href: `${home}#faq` },
+  { label: 'Contact', href: `${home}#contact` },
+];
+---
+
+<footer class="footer">
+  <div class="section-padding">
+    <div class="container">
+      <div class="footer_wrapper">
+        <a href={home} class="footer_logo-link w-inline-block"><div>Samuel Powell</div></a>
+        <div class="footer_menu">
+          {links.map((l) => <a href={l.href} class="footer_link w-inline-block"><div>{l.label}</div></a>)}
+        </div>
+        <div class="footer_socials-wrapper">
+          <a href={linkedInUrl} target="_blank" rel="noopener" class="footer_social-link w-inline-block">
+            <img loading="lazy" src={`${base}/images/linkedin.svg`} alt="LinkedIn" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
