@@ -1,0 +1,59 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const links = [
+  { label: 'Work', href: `${home}#work` },
+  { label: 'Testimonials', href: `${home}#clients` },
+  { label: 'FAQ', href: `${home}#faq` },
+];
+---
+
+<div class="nav w-nav" role="banner">
+  <div class="container is-nav">
+    <div class="nav_wrapper">
+      <a href={home} class="nav_logo-link"><div>Samuel Powell</div></a>
+      <nav id="nav-menu" class="nav_menu w-nav-menu" aria-label="Main">
+        {links.map((l) => <a href={l.href} class="nav_link w-nav-link">{l.label}</a>)}
+        <a href={`${home}#contact`} class="nav_link is-contact w-nav-link">Contact</a>
+      </nav>
+      <button
+        type="button"
+        class="nav_mobile-menu-button w-nav-button"
+        aria-label="Menu"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+      >
+        <span class="nav_burger" aria-hidden="true">
+          <span class="nav_burger-line"></span>
+          <span class="nav_burger-line"></span>
+          <span class="nav_burger-line"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile menu toggle, plus close-on-link-click (replaces Webflow's nav runtime
+  // and the navcloseonclick script).
+  const button = document.querySelector<HTMLButtonElement>('.nav_mobile-menu-button');
+  const menu = document.getElementById('nav-menu');
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('is-open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const t = e.target as Node;
+      if (menu.classList.contains('is-open') && !menu.contains(t) && !button.contains(t)) setOpen(false);
+    });
+  }
+</script>

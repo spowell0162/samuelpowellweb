@@ -1,0 +1,394 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { images } from '../data/images';
+import {
+  featuredWork,
+  stack,
+  education,
+  workHistory,
+  testimonials,
+  faqs,
+  archive,
+  contactEmail,
+} from '../data/content';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const arrowUpRight = `${base}/images/arrow-up-right.svg`;
+const workSizes =
+  '(max-width: 479px) 92vw, (max-width: 767px) 46vw, (max-width: 991px) 44vw, (max-width: 1439px) 29vw, 380px';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Samuel Powell | Web Designer and Webflow Developer',
+  description:
+    'London-based Web Designer Webflow Developer partnering with design teams and agencies to turn Figma designs into fast, scalable websites.',
+  url: '/',
+  inLanguage: 'en',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Samuel Powell',
+    jobTitle: 'Web Designer and Webflow Developer',
+    description:
+      'London-based Web Designer and Webflow Developer partnering with design teams and agencies to turn Figma designs into fast, scalable websites.',
+    url: 'https://www.samuelpowellweb.com',
+    email: contactEmail,
+    address: { '@type': 'PostalAddress', addressLocality: 'London', addressCountry: 'GB' },
+    alumniOf: [
+      { '@type': 'EducationalOrganization', name: 'Maynooth University', description: 'M.A. in Creative Music Technologies, Grade 1:1' },
+      { '@type': 'EducationalOrganization', name: 'Dublin City University', description: 'B.Sc. in Multimedia, Grade 2:1' },
+    ],
+    hasCredential: [
+      ['CMS', 'Webflow'],
+      ['Layouts Level 2', 'Webflow'],
+      ['Layouts Level 1', 'Webflow'],
+      ['CSS', 'Codecademy'],
+      ['HTML', 'Codecademy'],
+    ].map(([name, org]) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name,
+      credentialCategory: 'Certification',
+      recognizedBy: { '@type': 'Organization', name: org },
+    })),
+    knowsAbout: stack,
+    sameAs: ['https://www.linkedin.com/in/samuelpowellweb'],
+  },
+  review: [
+    ['Sophie Rason', 'SR Consulting', 'Sam did an amazing job creating a landing page for us. He understood the task at hand, asked the right questions, and made sure we were happy throughout the process. His creativity boosted the professionalism of our business. In terms of timing, he gave us an accurate estimate as to how long it would take, and delivered against that timeline.'],
+    ['Sri Karuppapillai', 'StratusHawk', 'Sam did a brilliant job on our website, with quite a tight deadline and specific requirements. He was highly responsive and great to work with.'],
+    ['Katelyn Prendiville', 'SeedCulture', 'Amazing experience. Samuel knows Webflow in and out, and is able to make changes and tweaks with very little difficulty. Has a great eye for design as well. Highly recommend!'],
+  ].map(([name, jobTitle, reviewBody]) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name, jobTitle },
+    reviewBody,
+  })),
+};
+
+const chevron =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 20 20" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+
+<BaseLayout
+  title="Samuel Powell | Digital Designer and Developer"
+  description="London-based Digital Designer and Developer partnering with design teams and agencies to turn Figma designs into fast, scalable Webflow websites."
+  ogDescription="Discover my approach to full-service web design and development using Webflow. Browse my portfolio and let's bring your vision to life!"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <link slot="head" rel="preload" as="image" href={images.hero} type="image/avif" />
+
+  <header class="section_hero">
+    <div class="section-padding is-hero">
+      <div class="container">
+        <div class="hero_wrapper">
+          <div>
+            <h1 class="hero_heading">Hi, I'm Sam.</h1>
+            <div role="text" class="hero_subheading">I'm a Digital Designer and Developer in London.</div>
+            <div role="text" class="about_text">I design and build fast, accessible, SEO-optimised websites.</div>
+            <div class="button-group">
+              <a href="#work" class="button is-secondary w-button">Explore my work</a>
+              <a href="#contact" class="button w-button">Get in touch</a>
+            </div>
+          </div>
+          <div class="hero_image-wrapper">
+            <img
+              class="hero_image"
+              src={images.hero}
+              srcset={`${images.hero500} 500w, ${images.hero} 1203w`}
+              sizes="(max-width: 479px) 87vw, (max-width: 767px) 227px, (max-width: 991px) 44vw, (max-width: 1439px) 43vw, 560px"
+              alt="Samuel Powell smiling in a sunny park."
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="work" class="section_work">
+    <div class="section-padding">
+      <div class="container">
+        <h2>Featured Work</h2>
+        <div class="work_wrapper">
+          {
+            featuredWork.map((item) => (
+              <a href={item.url} target="_blank" rel="noopener" class="work_item w-inline-block">
+                <div class="work_image-wrapper">
+                  <img
+                    src={item.image}
+                    srcset={item.srcset}
+                    sizes={item.srcset ? workSizes : undefined}
+                    loading="lazy"
+                    alt=""
+                    class="work_image"
+                  />
+                </div>
+                <div class="work_bottom-wrapper">
+                  <div class="work_info-wrapper">
+                    <h3 class="work_title">{item.title}</h3>
+                    <div class="work_design-dev-wrapper">
+                      {item.roles.includes('design') && <div class="work_design">Design</div>}
+                      {item.roles.includes('development') && <div class="work_dev">Development</div>}
+                    </div>
+                  </div>
+                  <div class="work_item-cta">
+                    <div>View Live Site</div>
+                    <img src={arrowUpRight} loading="lazy" alt="" />
+                  </div>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills-education" class="section_skills-education">
+    <div class="section-padding">
+      <div class="container">
+        <div class="skills-education_wrapper">
+          <div class="skills_column">
+            <h2 class="skills-education_heading">STack</h2>
+            <div class="skills-wrapper">
+              {stack.map((s) => <div class="skills_item">{s}</div>)}
+            </div>
+          </div>
+          <div class="education_column">
+            <h2 class="skills-education_heading">Education</h2>
+            {
+              education.map((e) => (
+                <div class="education_item">
+                  <div class="education_course">{e.course}</div>
+                  <div class="education_college-grade-wrapper">
+                    <div>{e.college}</div>
+                    <div>|</div>
+                    <div class="education_grade">Grade - {e.grade}</div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work-history" class="section_work-history">
+    <div class="section-padding">
+      <div class="container">
+        <h2>Work history</h2>
+        <div class="work-history_component">
+          {
+            workHistory.map((job) => (
+              <div class="work-history_item">
+                <h3 class="work-history_title">{job.title}</h3>
+                <div class="work-history_company">{job.company}</div>
+                <div class="work-history_place-time">{job.placeTime}</div>
+                <div class="work-history_description w-richtext">
+                  {job.lists.map((list) => (
+                    <ul role="list">
+                      {list.map((li) => (
+                        <li>{li}</li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients" class="section_reviews">
+    <div class="section-padding">
+      <div class="container">
+        <h2>What My Clients Say</h2>
+        <div class="slider-main_component">
+          <div class="swiper is-slider-main">
+            <div class="swiper-wrapper is-slider-main">
+              {
+                testimonials.map((t) => (
+                  <div class="swiper-slide is-slider-main">
+                    <div set:html={t.paragraphs.map((p) => p.replace(/&/g, '&amp;')).join('<br/><br/>')} />
+                    <div class="slider-main_client-info">
+                      <div class="swiper-title">{t.name}</div>
+                      <div class="swiper-title">|</div>
+                      <div class="text-block">{t.company}</div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="slider-main_button-wrapper">
+            <button type="button" class="slider-main_button swiper-prev" aria-label="Previous testimonial">
+              <img src={`${base}/images/arrow-left.svg`} alt="" class="slider-main_arrow-left" />
+            </button>
+            <button type="button" class="slider-main_button swiper-next" aria-label="Next testimonial">
+              <img src={`${base}/images/arrow-right.svg`} alt="" class="slider-main_arrow-right" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section_faq">
+    <div class="section-padding">
+      <div class="container">
+        <div class="faq">
+          <div class="faq_heading-wrapper">
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div class="faq_list-wrapper">
+            <div role="list" class="faq_list">
+              {
+                faqs.map((f, i) => (
+                  <div role="listitem" class:list={['faq_item', { 'is-open': i === 0 }]}>
+                    <button
+                      type="button"
+                      class="faq_trigger"
+                      aria-controls={`faq-answer-${i}`}
+                      aria-expanded={i === 0 ? 'true' : 'false'}
+                    >
+                      <div class="faq_question">{f.question}</div>
+                      <div class="faq_icon-wrappper">
+                        <div class="faq_icon-embed" set:html={chevron} />
+                      </div>
+                    </button>
+                    <div class="faq_answer-wrapper" id={`faq-answer-${i}`} style={i === 0 ? undefined : 'height:0px'}>
+                      <div class="faq_answer w-richtext">
+                        <p>{f.answer}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section_cta">
+    <div class="section-padding">
+      <div class="container">
+        <div class="cta_wrapper">
+          <h2 class="cta_heading">Get In Touch</h2>
+          <div class="cta_email-wrapper">
+            <a href={`mailto:${contactEmail}`} class="cta_email w-inline-block"><div>{contactEmail}</div></a>
+            <button type="button" class="cta_copy-to-cb w-button" data-copy={contactEmail} aria-live="polite">
+              Copy to clipboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section_archive">
+    <div class="section-padding">
+      <div class="container">
+        <div class="archive">
+          <div class="archive_heading-wrapper">
+            <h2>Archive</h2>
+          </div>
+          <div class="archive_wrapper">
+            {
+              archive.map((item) => (
+                <a href={item.url} target="_blank" rel="noopener" class="archive_link w-inline-block">
+                  <div class="archive_title-info-wrapper">
+                    <h3>{item.title}</h3>
+                    <div class="archive_design-dev-wrapper">
+                      {item.roles.includes('design') && <div class="work_design">Design</div>}
+                      {item.roles.includes('development') && <div class="work_dev">Development</div>}
+                    </div>
+                  </div>
+                  <div class="work_arrow-wrapper">
+                    <img src={arrowUpRight} loading="lazy" alt="" />
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation, Keyboard, Mousewheel, EffectFade } from 'swiper/modules';
+  import 'swiper/css';
+  import 'swiper/css/effect-fade';
+
+  // Testimonials slider: same settings as the Webflow custom code.
+  document.querySelectorAll<HTMLElement>('.slider-main_component').forEach((component) => {
+    const el = component.querySelector<HTMLElement>('.swiper');
+    if (!el) return;
+    new Swiper(el, {
+      modules: [Navigation, Keyboard, Mousewheel, EffectFade],
+      loop: true,
+      slidesPerView: 1,
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      speed: 100,
+      mousewheel: { forceToAxis: true },
+      keyboard: true,
+      navigation: {
+        nextEl: component.querySelector<HTMLElement>('.swiper-next'),
+        prevEl: component.querySelector<HTMLElement>('.swiper-prev'),
+        disabledClass: 'is-disabled',
+      },
+    });
+  });
+
+  // FAQ accordion: one item open at a time, animated height.
+  const list = document.querySelector<HTMLElement>('.faq_list');
+  if (list) {
+    const items = list.querySelectorAll<HTMLElement>('.faq_item');
+    items.forEach((item) => {
+      const trigger = item.querySelector<HTMLButtonElement>('.faq_trigger')!;
+      const answer = item.querySelector<HTMLElement>('.faq_answer-wrapper')!;
+      answer.style.height = item.classList.contains('is-open') ? answer.scrollHeight + 'px' : '0px';
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        items.forEach((i) => {
+          i.classList.remove('is-open');
+          i.querySelector<HTMLElement>('.faq_answer-wrapper')!.style.height = '0px';
+          i.querySelector('.faq_trigger')!.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          answer.style.height = answer.scrollHeight + 'px';
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    window.addEventListener('resize', () => {
+      list.querySelectorAll<HTMLElement>('.faq_item.is-open .faq_answer-wrapper').forEach((a) => {
+        a.style.height = a.scrollHeight + 'px';
+      });
+    });
+    requestAnimationFrame(() => list.classList.add('faq-ready'));
+  }
+
+  // Copy email to clipboard (replaces Finsweet's copyclip attribute).
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.textContent?.trim() ?? '';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.textContent = 'Copied!';
+      } catch {
+        btn.textContent = btn.dataset.copy ?? label;
+      }
+      setTimeout(() => (btn.textContent = label), 1000);
+    });
+  });
+</script>
