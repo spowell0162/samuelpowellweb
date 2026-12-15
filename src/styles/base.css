@@ -37,6 +37,8 @@ ul, ol { margin-top: 0; margin-bottom: 10px; padding-left: 40px; }
     z-index: 1000;
   }
   .w-nav .w-nav-menu.is-open .nav_link { display: block; }
+  /* Drop .w-nav-link's auto side margins so the links sit left, like Contact. */
+  .w-nav .w-nav-menu.is-open .nav_link:not(.is-contact) { margin-left: 0; margin-right: 0; }
   .w-nav .w-nav-menu.is-open .nav_link.is-contact { display: flex; }
 }
 @media screen and (max-width: 767px) {
