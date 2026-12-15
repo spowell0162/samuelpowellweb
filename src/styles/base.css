@@ -32,15 +32,12 @@ ul, ol { margin-top: 0; margin-bottom: 10px; padding-left: 40px; }
     align-items: stretch;
     position: absolute;
     top: calc(100% + .5rem);
-    left: 3rem;
-    right: 3rem;
+    left: 0;
+    right: 0;
     z-index: 1000;
   }
   .w-nav .w-nav-menu.is-open .nav_link { display: block; }
   /* Drop .w-nav-link's auto side margins so the links sit left, like Contact. */
   .w-nav .w-nav-menu.is-open .nav_link:not(.is-contact) { margin-left: 0; margin-right: 0; }
   .w-nav .w-nav-menu.is-open .nav_link.is-contact { display: flex; }
-}
-@media screen and (max-width: 767px) {
-  .w-nav .w-nav-menu.is-open { left: 1rem; right: 1rem; }
 }
